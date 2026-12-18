@@ -18,14 +18,14 @@
       <a href="#release" data-zh="本次更新" data-en="What’s New">本次更新</a>
       <a href="https://github.com/TheShadow178/RemoteMic" target="_blank" rel="noopener" data-zh="GitHub 源码 ↗" data-en="GitHub Source ↗">GitHub 源码 ↗</a>
       <div class="language-switch" role="group" aria-label="Language"><button type="button" data-set-language="zh" class="active">中</button><button type="button" data-set-language="en">EN</button></div>
-      <a class="download-button" href="https://github.com/TheShadow178/RemoteMic/releases" data-zh="下载 v1.5.1" data-en="Download v1.5.1">下载 v1.5.1</a>
+      <a class="download-button" href="https://github.com/TheShadow178/RemoteMic/releases" data-zh="下载 v1.5.2" data-en="Download v1.5.2">下载 v1.5.2</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero section-inner">
       <div class="hero-copy">
-        <p class="eyebrow">RemoteMic 1.5.1 · macOS</p>
+        <p class="eyebrow">RemoteMic 1.5.2 · macOS</p>
         <h1 data-zh="沙发上的遥控器，帮你把话说完。" data-en="The remote on your sofa finishes your sentences for you.">沙发上的遥控器，帮你把话说完。</h1>
         <p class="lead" data-zh="手边的 X6 或 Chromecast Voice Remote，接上就能当你麦用——说话不用再凑近笔记本。顺手把电视上那些遥控键，换成你在 Mac 上真正想按的那几个。" data-en="Plug in the X6 or Chromecast Voice Remote you already own and it becomes your microphone—no more leaning toward the laptop. And the TV buttons on it turn into the Mac shortcuts you actually reach for.">手边的 X6 或 Chromecast Voice Remote，接上就能当你麦用——说话不用再凑近笔记本。顺手把电视上那些遥控键，换成你在 Mac 上真正想按的那几个。</p>
         <div class="hero-actions">
@@ -113,15 +113,14 @@
 
     <section class="section-inner release-section" id="release">
       <div class="release-copy">
-        <p class="eyebrow" data-zh="版本 1.5.1" data-en="Version 1.5.1">版本 1.5.1</p>
-        <h2 data-zh="把内部命名彻底整理干净。" data-en="A fully cleaned-up internals release.">把内部命名彻底整理干净。</h2>
+        <p class="eyebrow" data-zh="版本 1.5.2" data-en="Version 1.5.2">版本 1.5.2</p>
+        <h2 data-zh="按键映射组件随安装包自动就位。" data-en="Button mapping now works out of the box.">按键映射组件随安装包自动就位。</h2>
         <a class="primary-button inline-button" href="https://github.com/TheShadow178/RemoteMic/releases" data-zh="查看更新日志与下载" data-en="View release notes and downloads">查看更新日志与下载</a>
       </div>
       <ul class="release-list">
-        <li data-zh="包名、Bundle ID、helper label 与偏好键统一为 RemoteMic" data-en="Package name, bundle ID, helper label, and preference keys now all use RemoteMic">包名、Bundle ID、helper label 与偏好键统一为 RemoteMic</li>
-        <li data-zh="清理旧品牌遗留的站点配置、设计稿与截图资源" data-en="Removed legacy site config, design files, and old screenshots">清理旧品牌遗留的站点配置、设计稿与截图资源</li>
-        <li data-zh="安装脚本自动清理旧的 helper 守护进程，避免重复抢占遥控器" data-en="Installer now removes stale helper daemons that could compete for the remote">安装脚本自动清理旧的 helper 守护进程，避免重复抢占遥控器</li>
-        <li data-zh="升级后需重新授予一次系统权限，功能与更新源保持不变" data-en="Re-grant system permissions once after upgrading; features and update source are unchanged">升级后需重新授予一次系统权限，功能与更新源保持不变</li>
+        <li data-zh="PKG 安装包自动安装并注册按键映射组件，无需再手动执行终端脚本" data-en="The PKG now installs and registers the button-mapping helper automatically">PKG 安装包自动安装并注册按键映射组件，无需再手动执行终端脚本</li>
+        <li data-zh="安装或升级时自动清理旧守护进程，避免多个 helper 抢占遥控器" data-en="Old helper daemons are cleaned up during install or upgrade">安装或升级时自动清理旧守护进程，避免多个 helper 抢占遥控器</li>
+        <li data-zh="仅替换 App 的 DMG 更新方式与旧版本配置保持不变" data-en="DMG app-only updates and existing settings stay unchanged">仅替换 App 的 DMG 更新方式与旧版本配置保持不变</li>
       </ul>
     </section>
 

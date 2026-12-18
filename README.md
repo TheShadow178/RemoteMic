@@ -2,7 +2,7 @@
 
 > RemoteMic 把 X6 与 Chromecast 蓝牙语音遥控器变成 macOS 双麦语音输入与可编程快捷键，面向豆包输入法。
 
-当前版本：`1.5.1`
+当前版本：`1.5.2`
 
 ## Chromecast 按键映射修复
 
@@ -47,9 +47,16 @@ Chromecast 遥控器的 HID collection 属于 keyboard 类。非特权进程用 
 
 购买时确认三件事：① 是蓝牙 BLE 版，不是纯红外/2.4G；② HID 为 `18D1:9450`；③ 麦克风键能正常唤出语音（ATVV）。
 
-按键映射需要本机安装 root helper；不装 helper 时语音仍可用，按键映射不可用（原因见上）。
+按键映射需要本机安装 root helper；不装 helper 时语音仍可用，按键映射不可用（原因见上）。通过 Releases 中的 PKG 安装会自动完成 helper 的安装与注册，无需手动执行脚本。
 
 ## 安装
+
+### 终端用户（下载 Release）
+
+- 首次安装或完整升级：下载 `RemoteMic-<版本>.pkg`，双击安装。安装过程会自动完成应用替换、音频驱动安装与按键映射组件（root HID helper）的注册，无需终端命令。
+- 仅更新应用：下载 `RemoteMic-<版本>.dmg`，把 `RemoteMic.app` 拖入「应用程序」覆盖；已安装的按键映射组件会继续沿用。
+
+### 开发构建（从源码）
 
 ```bash
 ./package-app.sh          # 编译 App + helper，生成 dist/build/RemoteMic.app
@@ -57,13 +64,15 @@ Chromecast 遥控器的 HID collection 属于 keyboard 类。非特权进程用 
 sudo ./install-helper.sh  # 安装 root helper（launchd + /Library/PrivilegedHelperTools）
 ```
 
+源码构建不会自动安装 helper，需执行上面的 `install-helper.sh`；用 PKG 安装后无需再执行。
+
 卸载 helper：
 
 ```bash
 sudo ./uninstall-helper.sh
 ```
 
-> 每次升级 App 后，建议重跑一次 `sudo ./install-helper.sh`，让 helper 与 App 的 XPC 协议保持一致。
+> PKG 升级会自动更新并重启 helper；源码构建升级后需重跑一次 `sudo ./install-helper.sh`，让 helper 与 App 的 XPC 协议保持一致。
 
 真机验证步骤、日志关键字、按键 usage 表与排查方法见 [docs/VERIFY-CHECKLIST.md](docs/VERIFY-CHECKLIST.md)。
 
@@ -86,7 +95,12 @@ RemoteMic 把蓝牙语音遥控器变成 macOS 上的 Vibe Coding 控制器：�
 
 Chromecast Remote 已实现语音键双模式：短按第一次打开、第二次关闭；长按时持续录音，松手自动关闭。APP 还提供按型号保存的按键映射，可把方向、确认、返回、Home、YouTube、Netflix、信源、音量等按键改为常用 macOS 操作。
 
-当前版本：`1.5.1`
+当前版本：`1.5.2`
+
+## 1.5.2 变更
+
+- PKG 安装包现在会自动安装并注册按键映射组件（root HID helper），首次安装或从旧版本升级都不再需要手动执行 `install-helper.sh`。
+- 安装时会停止并清理其他 `.hidhelper` 旧守护进程，避免多个 helper 抢占遥控器。
 
 ## 1.5.1 变更
 

@@ -1,15 +1,23 @@
-# 真机验证清单（v1.5.1）
+# 真机验证清单（v1.5.2）
 
 明天接上谷歌遥控器后，按这个顺序走一遍即可。所有命令都在仓库根目录执行。
 
 ## 0. 现在的状态
 
 - 代码：`TheShadow178/RemoteMic`，`main` 分支
-- 产物：`RemoteMic-*.dmg`（`RemoteMic.app` + 安装脚本）
+- 产物：`RemoteMic-*.pkg` / `RemoteMic-*.dmg`（PKG 自动安装驱动与按键映射组件）
 - 已修：Chromecast 按键失效（root helper 抢占 HID）、遥控器麦优先 + 本地麦自动回退
 - 未做：两路独立设备（要改驱动）、AEC/降噪、Developer ID 签名与公证
 
 ## 1. 安装
+
+正式安装包直接安装 PKG，过程中会自动注册按键映射组件：
+
+```sh
+sudo installer -pkg dist/RemoteMic-*.pkg -target /
+```
+
+从源码构建调试时，也可以复制 App 后手动安装 helper：
 
 ```sh
 cp -R RemoteMic.app ~/Applications/
