@@ -1,4 +1,4 @@
-# vRemote Driver HAL builder
+# RemoteMic Driver HAL builder
 
 This is the reproducible driver builder used by RemoteMic.
 Doubao filters CoreAudio devices whose transport type is `virtual`, so the

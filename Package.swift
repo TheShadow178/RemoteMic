@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "vRemote",
+    name: "RemoteMic",
     platforms: [.macOS(.v12)],
     targets: [
         // Shared XPC contract between the app and the privileged HID helper.
@@ -11,9 +11,9 @@ let package = Package(
             path: "Sources/HIDHelperShared"
         ),
         .executableTarget(
-            name: "vRemote",
+            name: "RemoteMic",
             dependencies: ["HIDHelperShared"],
-            path: "Sources/vRemote",
+            path: "Sources/RemoteMic",
             swiftSettings: [
                 .define("DEBUG", .when(configuration: .debug))
             ]

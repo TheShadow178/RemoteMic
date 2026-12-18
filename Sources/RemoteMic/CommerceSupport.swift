@@ -69,7 +69,7 @@ final class CommerceConfigModel: ObservableObject {
         )
         cacheURL = AppStorage.applicationSupportDirectory
             .appendingPathComponent("commerce.json")
-        let configuredURL = ProcessInfo.processInfo.environment["VREMOTER_COMMERCE_CONFIG_URL"]
+        let configuredURL = ProcessInfo.processInfo.environment["REMOTEMIC_COMMERCE_CONFIG_URL"]
             ?? Bundle.main.object(forInfoDictionaryKey: "VRCommerceConfigURL") as? String
         remoteURL = configuredURL.flatMap(URL.init(string:))
 

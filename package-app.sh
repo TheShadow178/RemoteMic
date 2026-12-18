@@ -12,7 +12,7 @@ rm -rf "$APP"
 mkdir -p "$CONTENTS/MacOS"
 mkdir -p "$CONTENTS/Helpers"
 mkdir -p "$CONTENTS/Resources"
-cp "$SCRIPT_DIR/.build/release/vRemote" "$CONTENTS/MacOS/RemoteMic"
+cp "$SCRIPT_DIR/.build/release/RemoteMic" "$CONTENTS/MacOS/RemoteMic"
 cp "$SCRIPT_DIR/.build/release/RemoteMicHIDHelper" \
   "$CONTENTS/Helpers/RemoteMicHIDHelper"
 cp "$SCRIPT_DIR/Packaging/Info.plist" "$CONTENTS/Info.plist"
@@ -90,7 +90,7 @@ codesign \
   --force \
   --sign - \
   --timestamp=none \
-  --identifier "local.simaqingfeng.RemoteMic.hidhelper" \
+  --identifier "com.theshadow178.RemoteMic.hidhelper" \
   "$CONTENTS/Helpers/RemoteMicHIDHelper"
 
 # Give the ad-hoc build a stable designated requirement. Without this,
@@ -100,7 +100,7 @@ codesign \
   --force \
   --sign - \
   --timestamp=none \
-  --requirements '=designated => identifier "local.simaqingfeng.vRemote"' \
+  --requirements '=designated => identifier "com.theshadow178.RemoteMic"' \
   "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
 codesign --verify --strict --verbose=2 "$CONTENTS/Helpers/RemoteMicHIDHelper"

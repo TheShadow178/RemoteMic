@@ -122,7 +122,7 @@ private actor GitHubUpdateService {
 
     init(releasesURL configuredURL: URL, currentVersion: String) {
         self.currentVersion = currentVersion
-        if let override = ProcessInfo.processInfo.environment["VREMOTER_RELEASES_URL"],
+        if let override = ProcessInfo.processInfo.environment["REMOTEMIC_RELEASES_URL"],
            let url = URL(string: override) {
             releasesURL = url
         } else {
@@ -138,7 +138,7 @@ private actor GitHubUpdateService {
             var request = URLRequest(url: releasesURL)
             request.timeoutInterval = 15
             request.setValue("application/json", forHTTPHeaderField: "Accept")
-            request.setValue("vRemoter/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+            request.setValue("RemoteMic/\(currentVersion)", forHTTPHeaderField: "User-Agent")
 
             let (responseData, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else {
@@ -171,7 +171,7 @@ private actor GitHubUpdateService {
         // 120 秒超时会在下载中途被误判为失败，放宽到 10 分钟。
         request.timeoutInterval = 600
         request.setValue("application/octet-stream", forHTTPHeaderField: "Accept")
-        request.setValue("vRemoter/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("RemoteMic/\(currentVersion)", forHTTPHeaderField: "User-Agent")
 
         let (temporaryURL, response) = try await URLSession.shared.download(for: request)
         guard let http = response as? HTTPURLResponse,
@@ -215,7 +215,7 @@ private final class UpdateWindowModel: ObservableObject {
 
     let currentVersion: String
     private let service: GitHubUpdateService
-    private static let automaticUpdatesKey = "vRemoter.automaticUpdates"
+    private static let automaticUpdatesKey = "remotemic.automaticUpdates"
 
     var automaticUpdates: Bool {
         get {
@@ -314,7 +314,7 @@ private final class UpdateWindowModel: ObservableObject {
           "tag_name": "v1.1.1",
           "name": "RemoteMic 1.1.1",
           "body": "- 修复 Chromecast 短按偶尔未持续开启遥控器麦克风的问题\\n- 修复电脑 Option 关闭后旧状态可能重新开启遥控器音频的问题\\n- 改进双遥控器会话隔离与开麦确认\\n- 修复 X6 第一次短按可能被误判的问题",
-          "html_url": "https://updates.vincentstudio.org/vremoter/",
+          "html_url": "https://github.com/TheShadow178/RemoteMic/releases",
           "draft": false,
           "prerelease": false,
           "driver_update_required": false,

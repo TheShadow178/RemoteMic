@@ -2,9 +2,9 @@
   {
     "id": 1001,
     "tag_name": "v1.0.0",
-    "name": "vRemoter 1.0",
+    "name": "RemoteMic 1.0",
     "body": "Current test release",
-    "html_url": "https://github.com/VincentKingHsu/vRemoter/releases/tag/v1.0.0",
+    "html_url": "https://github.com/TheShadow178/RemoteMic/releases/tag/v1.0.0",
     "draft": false,
     "prerelease": false,
     "assets": []

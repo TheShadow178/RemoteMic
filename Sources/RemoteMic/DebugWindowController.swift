@@ -327,7 +327,7 @@ private final class ConsoleViewModel: ObservableObject {
     @Published var inputTriggerKey = AppStorage.inputTriggerKey
     @Published var activeModal: ConsoleModal?
     @Published var showX6MicHint = !UserDefaults.standard.bool(
-        forKey: "vRemoter.hasCompletedX6MicTest"
+        forKey: "remotemic.hasCompletedX6MicTest"
     )
 
     private var donationPromptShownInSession = false
@@ -340,7 +340,7 @@ private final class ConsoleViewModel: ObservableObject {
     var onInputTriggerChanged: (() -> Void)?
     var onRemoteMappingEnabledChanged: ((SupportedRemoteID, Bool) -> Void)?
 
-    var doubaoUsesVRemote: Bool { doubaoInput.contains("RemoteMic 2ch") }
+    var doubaoUsesRemoteMic: Bool { doubaoInput.contains("RemoteMic 2ch") }
     var macSolo: Bool { macInputEnabled && !remoteInputEnabled }
     var remoteSolo: Bool { remoteInputEnabled && !macInputEnabled }
 
@@ -391,7 +391,7 @@ private final class ConsoleViewModel: ObservableObject {
     }
 
     func refreshPermissions() {
-        let demoMode = ProcessInfo.processInfo.environment["VREMOTER_PERMISSION_DEMO"] == "1"
+        let demoMode = ProcessInfo.processInfo.environment["REMOTEMIC_PERMISSION_DEMO"] == "1"
             || CommandLine.arguments.contains("--permission-demo")
         if demoMode {
             microphoneGranted = false
@@ -478,7 +478,7 @@ private final class ConsoleViewModel: ObservableObject {
 
     func observeRemoteLevel(_ db: Double) {
         guard showX6MicHint, db > -100 else { return }
-        UserDefaults.standard.set(true, forKey: "vRemoter.hasCompletedX6MicTest")
+        UserDefaults.standard.set(true, forKey: "remotemic.hasCompletedX6MicTest")
         showX6MicHint = false
     }
 
@@ -488,7 +488,7 @@ private final class ConsoleViewModel: ObservableObject {
             presentDonationPrompt()
             return
         }
-        let doubaoHealthy = !doubaoIsRecording || doubaoUsesVRemote
+        let doubaoHealthy = !doubaoIsRecording || doubaoUsesRemoteMic
         let allHealthy = hidConnected
             && bleConnected
             && driverAvailable
@@ -888,12 +888,12 @@ private struct StudioMixerView: View {
             StatusRow(
                 title: L10n.text("豆包输入设备", "Doubao input"),
                 value: model.doubaoIsRecording
-                    ? (model.doubaoUsesVRemote
+                    ? (model.doubaoUsesRemoteMic
                         ? L10n.text("RemoteMic 2ch · 录音中", "RemoteMic 2ch · Recording")
                         : model.doubaoInput)
                     : L10n.text("当前未录音", "Not recording"),
-                tone: model.doubaoIsRecording && !model.doubaoUsesVRemote ? .error : .good,
-                action: model.doubaoIsRecording && !model.doubaoUsesVRemote
+                tone: model.doubaoIsRecording && !model.doubaoUsesRemoteMic ? .error : .good,
+                action: model.doubaoIsRecording && !model.doubaoUsesRemoteMic
                     ? L10n.text("设置方法", "Fix settings")
                     : nil,
                 onAction: { model.activeModal = .permission(.doubaoInput) }
@@ -2416,7 +2416,7 @@ private struct OutputChannelView: View {
     }
 
     private var outputError: Bool {
-        !model.driverAvailable || (model.doubaoIsRecording && !model.doubaoUsesVRemote)
+        !model.driverAvailable || (model.doubaoIsRecording && !model.doubaoUsesRemoteMic)
     }
 }
 

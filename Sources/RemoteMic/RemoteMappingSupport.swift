@@ -371,7 +371,7 @@ enum RemoteMappingDefaults {
                 label: "ChatGPT"
             ),
             "remoteAppMapping.chromecast.11": RemoteAppLaunch(
-                bundleID: "local.simaqingfeng.vRemote",
+                bundleID: "com.theshadow178.RemoteMic",
                 label: "RemoteMic"
             ),
         ]

@@ -11,16 +11,13 @@ if [[ ! -d "$APP_SOURCE" ]]; then
 fi
 APP_DEST="/Applications/RemoteMic.app"
 
-LABEL="local.simaqingfeng.RemoteMic.hidhelper"
+LABEL="com.theshadow178.RemoteMic.hidhelper"
 HELPER_SOURCE="$APP_SOURCE/Contents/Helpers/RemoteMicHIDHelper"
 HELPER_DEST="/Library/PrivilegedHelperTools/$LABEL"
 PLIST_DEST="/Library/LaunchDaemons/$LABEL.plist"
 DRIVER_SOURCE="$APP_SOURCE/Contents/Resources/Driver/RemoteMicDriver.driver"
 DRIVER_DEST="/Library/Audio/Plug-Ins/HAL/RemoteMicDriver.driver"
 HAL_DIR="/Library/Audio/Plug-Ins/HAL"
-
-LEGACY_LABEL="local.simaqingfeng.vRemote.hidhelper"
-LEGACY_DRIVER="/Library/Audio/Plug-Ins/HAL/vRemoteDriver.driver"
 
 if [[ $EUID -ne 0 ]]; then
   exec sudo "$0" "$@"
@@ -37,13 +34,13 @@ fi
 
 print "==> Installing app"
 pkill -x RemoteMic 2>/dev/null || true
-rm -rf "/Applications/vRemote.app" "$APP_DEST"
+rm -rf "$APP_DEST"
 ditto "$APP_SOURCE" "$APP_DEST"
 chown -R "$(stat -f %Su /dev/console):staff" "$APP_DEST"
 xattr -dr com.apple.quarantine "$APP_DEST" 2>/dev/null || true
 
 print "==> Installing audio driver"
-rm -rf "$DRIVER_DEST" "$LEGACY_DRIVER"
+rm -rf "$DRIVER_DEST"
 mkdir -p "$HAL_DIR"
 ditto "$DRIVER_SOURCE" "$DRIVER_DEST"
 chown -R root:wheel "$DRIVER_DEST"
@@ -53,9 +50,14 @@ chmod 755 "$DRIVER_DEST/Contents/MacOS/BlackHole"
 codesign --force --sign - --timestamp=none "$DRIVER_DEST" >/dev/null 2>&1
 
 print "==> Installing HID helper"
-launchctl bootout system "/Library/LaunchDaemons/$LEGACY_LABEL.plist" 2>/dev/null || true
-rm -f "/Library/LaunchDaemons/$LEGACY_LABEL.plist" \
-  "/Library/PrivilegedHelperTools/$LEGACY_LABEL"
+# Earlier installs used other launchd labels. Stop and remove them so only one
+# helper ever tries to seize the remote.
+for stale_plist in /Library/LaunchDaemons/*.hidhelper.plist(N); do
+  stale_label=$(/usr/libexec/PlistBuddy -c "Print :Label" "$stale_plist" 2>/dev/null) || continue
+  [[ "$stale_label" == "$LABEL" ]] && continue
+  launchctl bootout system "$stale_plist" 2>/dev/null || true
+  rm -f "$stale_plist" "/Library/PrivilegedHelperTools/$stale_label"
+done
 install -o root -g wheel -m 755 "$HELPER_SOURCE" "$HELPER_DEST"
 codesign --force --sign - --timestamp=none "$HELPER_DEST"
 

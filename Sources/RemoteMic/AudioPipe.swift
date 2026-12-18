@@ -1,7 +1,7 @@
-// vRemote dual-microphone audio pipe.
+// RemoteMic dual-microphone audio pipe.
 //
 // Remote microphone (ATVV ADPCM -> decoded Int16 PCM) ----┐
-//                                                        ├-> vRemoteDr 2ch
+//                                                        ├-> RemoteMic 2ch
 // Local microphone (AVCaptureSession) -------------------┘
 //
 // The remote microphone has priority: while it is streaming, only its signal
@@ -49,7 +49,7 @@ final class AudioPipe: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
 
     // Virtual devices must never be picked as the fallback microphone.
     private static let virtualDeviceNameMarkers = [
-        "RemoteMic", "vRemote", "MiRemoteV", "BlackHole", "Parrot",
+        "RemoteMic", "MiRemoteV", "BlackHole", "Parrot",
     ]
 
     // 按需采集：最后一次需要本地麦的信号消失后，等待这么久再关闭设备。
@@ -57,7 +57,7 @@ final class AudioPipe: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
 
     private let captureSession = AVCaptureSession()
     private let captureQueue = DispatchQueue(
-        label: "local.simaqingfeng.vRemote.capture",
+        label: "com.theshadow178.RemoteMic.capture",
         qos: .userInteractive
     )
 
@@ -139,7 +139,7 @@ final class AudioPipe: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
     }
 
     /// Kept under the V1 method name so the proven X6 session state machine
-    /// remains unchanged. In vRemote, `active` opens the remote-priority
+    /// remains unchanged. In RemoteMic, `active` opens the remote-priority
     /// microphone link; the local microphone is used only as a fallback.
     func setRemoteActive(_ active: Bool) {
         stateLock.lock()
@@ -354,7 +354,7 @@ final class AudioPipe: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
 
     /// Built-in microphone first, then any real (non-virtual) audio input.
     /// Loopback devices are excluded so a fallback can never re-enter the
-    /// vRemoteDr / MiRemoteV / BlackHole loop.
+    /// RemoteMic 2ch / MiRemoteV / BlackHole loop.
     private static func preferredLocalInputDevice() -> AVCaptureDevice? {
         let builtIn = AVCaptureDevice.DiscoverySession(
             deviceTypes: [.builtInMicrophone],

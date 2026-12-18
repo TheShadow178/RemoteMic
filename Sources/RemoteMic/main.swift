@@ -1,14 +1,14 @@
-// vRemote for macOS.
+// RemoteMic for macOS.
 //
 // 1. Supported remote voice key → matching Option toggle semantics
-// 2. Remote ATVV + local microphone → remote-priority fallback → vRemoteDr 2ch → Doubao
+// 2. Remote ATVV + local microphone → remote-priority fallback → RemoteMic 2ch → Doubao
 // 3. A physical Mac Option key controls the same remote microphone session
 //
 // macOS-only. Requires:
 //   * X6-Remote or Chromecast Remote paired in System Settings → Bluetooth
 //   * Accessibility permission (System Settings → Privacy & Security →
 //     Accessibility) for Option observation and Search suppression
-//   * vRemoteDriver.driver installed and visible as vRemoteDr 2ch in
+//   * RemoteMicDriver.driver installed and visible as RemoteMic 2ch in
 //     System Settings → Sound → Input/Output
 //   * Doubao IME configured for Option-as-voice-mode trigger
 //
@@ -494,9 +494,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let anyHID = x6HIDConnected || chromecastHIDConnected
         let anyBLE = x6BLEConnected || chromecastBLEConnected
         let doubaoSnapshot = doubaoAudioState.snapshotNow()
-        let doubaoUsesVRemote = doubaoSnapshot.inputDeviceNames.contains("RemoteMic 2ch")
+        let doubaoUsesRemoteMic = doubaoSnapshot.inputDeviceNames.contains("RemoteMic 2ch")
         let statusText: String
-        if doubaoSnapshot.isRecording && !doubaoUsesVRemote {
+        if doubaoSnapshot.isRecording && !doubaoUsesRemoteMic {
             statusText = L10n.text("豆包输入设备错误", "Incorrect Doubao input")
         } else if remoteStreaming {
             statusText = L10n.text("遥控器录音中", "Remote recording")

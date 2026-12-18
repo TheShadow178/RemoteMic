@@ -46,7 +46,7 @@ enum InputTriggerKey: String, CaseIterable, Identifiable {
 }
 
 enum Key {
-    /// Lets the event tap distinguish vRemoter-generated events from physical
+    /// Lets the event tap distinguish RemoteMic-generated events from physical
     /// keyboards, Bluetooth buttons, and external remappers.
     static let syntheticMarker: Int64 = 0x4D_49_52_42 // "MIRB"
 

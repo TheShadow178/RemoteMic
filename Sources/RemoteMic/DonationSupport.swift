@@ -18,9 +18,9 @@ enum DonationAsset {
 }
 
 enum DonationPromptSchedule {
-    private static let observedVersionKey = "vRemoter.donation.observedVersion"
-    private static let eligibleDateKey = "vRemoter.donation.eligibleDate"
-    private static let handledVersionKey = "vRemoter.donation.handledVersion"
+    private static let observedVersionKey = "remotemic.donation.observedVersion"
+    private static let eligibleDateKey = "remotemic.donation.eligibleDate"
+    private static let handledVersionKey = "remotemic.donation.handledVersion"
 
     static var currentVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String

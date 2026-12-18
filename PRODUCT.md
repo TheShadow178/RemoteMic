@@ -1,8 +1,8 @@
-# vRemoter Product Context
+# RemoteMic Product Context
 
 ## Product register
 
-vRemoter is a focused macOS utility for people who use Doubao Input Method
+RemoteMic is a focused macOS utility for people who use Doubao Input Method
 with supported Bluetooth voice remotes. It combines the Mac microphone and
 remote microphone, translates the remote voice gesture into the same trigger
 configured in Doubao, and provides device-scoped button remapping.

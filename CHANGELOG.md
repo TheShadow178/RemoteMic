@@ -1,6 +1,19 @@
 # 更新日志
 
-## v1.5.0 · 2026-11-08（本 Fork）
+## v1.5.1 · 2026-12-18
+
+### 变更
+
+- 统一内部命名：SwiftPM 包名、可执行文件、Bundle ID、helper label、日志与偏好键全部改为 `RemoteMic` / `com.theshadow178.RemoteMic`，源码目录同步为 `Sources/RemoteMic/`。
+- 移除历史品牌遗留的旧下载站配置、旧 Logo/UI 设计稿、旧控制台截图与旧测试数据，发布与运营文档改为当前 GitHub Pages + Releases 流程。
+- 安装与卸载脚本会清理其他 `.hidhelper` 旧守护进程，避免两个 helper 同时抢占遥控器。
+
+### 升级说明
+
+- Bundle ID 已变更：升级后 macOS 会重新询问麦克风、输入监控、辅助功能与蓝牙权限，登录启动项需重新打开一次。
+- 更新源、Release 附件名与官网链接不变。
+
+## v1.5.0 · 2026-11-08
 
 ### 新增
 
@@ -64,7 +77,7 @@
 
 - 音频输入改为「遥控器麦优先」：遥控器有音频流时只输出遥控器音频，不再与本地麦等权叠加，避免双讲造成的梳状滤波与底噪叠加。
 - 遥控器断开或没有音频流时自动回退本地麦克风，虚拟设备不再输出纯静音，避免会议软件等其它 App 失声。
-- 本地麦克风选择从「只认内置麦」扩展为「内置麦 → 任意非虚拟输入设备」，并排除 `vRemoteDr` / `MiRemoteV` / `BlackHole` / `Parrot` 等回环设备，防止回退进入自身。
+- 本地麦克风选择从「只认内置麦」扩展为「内置麦 → 任意非虚拟输入设备」，并排除 `RemoteMic 2ch` / `MiRemoteV` / `BlackHole` / `Parrot` 等回环设备，防止回退进入自身。
 - 遥控器优先期间本地麦只保留最近 0.25 秒缓冲，回退接近实时；仅在双路同时有流时保留 120 ms 对齐延迟。
 - 界面文案由「参与混合 / 两路已合并」改为「参与输入 / 遥控器优先 · 断开回退」。
 
@@ -72,8 +85,8 @@
 
 ### 修复
 
-- 修复 macOS 26 上 Chromecast Voice Remote 按键映射全部失效的问题（原仓库 Issue #3 / #4，日志 `manager open failed: 0xE00002C1`）。原因是键盘类 HID collection 的 `kIOHIDOptionsTypeSeizeDevice` 只允许特权进程，非 root 一定得到 `kIOReturnNotPrivileged`。
-- 新增 root 守护进程 `vRemoteHIDHelper`，由 launchd 常驻，独占遥控器 HID collection 并通过 XPC 回传按键事件。
+- 修复 macOS 26 上 Chromecast Voice Remote 按键映射全部失效的问题（日志 `manager open failed: 0xE00002C1`）。原因是键盘类 HID collection 的 `kIOHIDOptionsTypeSeizeDevice` 只允许特权进程，非 root 一定得到 `kIOReturnNotPrivileged`。
+- 新增 root 守护进程 `RemoteMicHIDHelper`，由 launchd 常驻，独占遥控器 HID collection 并通过 XPC 回传按键事件。
 - App 侧新增 `ChromecastHIDHelperClient`：启动探测 helper，1.2 秒内不可用则回退原进程内路径并明确打印失败原因。
 - helper 校验对端进程代码签名 identifier，非本 App 的连接一律拒绝。
 
@@ -81,7 +94,7 @@
 
 - 移除 TelemetryDeck 依赖与 `VRTelemetryDeck*`、`VRCommerceConfigURL` 配置：App 不再上报遥测，也不再拉取商业配置。
 - 新增 `install-helper.sh` / `uninstall-helper.sh`。
-- `package-app.sh` 会把 helper 打进 `vRemote.app/Contents/Helpers/` 并先签 helper 再签 App。
+- `package-app.sh` 会把 helper 打进 `RemoteMic.app/Contents/Helpers/` 并先签 helper 再签 App。
 
 ### 更新说明
 
@@ -136,4 +149,4 @@
 ## v1.0.0 · 2026-08-27
 
 - 首个公开版本。
-- PKG 同时安装 vRemoter APP 与 `vRemoteDr 2ch` 音频驱动。
+- PKG 同时安装 RemoteMic APP 与 `RemoteMic 2ch` 音频驱动。

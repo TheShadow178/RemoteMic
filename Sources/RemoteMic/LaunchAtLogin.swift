@@ -2,7 +2,7 @@ import Foundation
 import Darwin
 
 enum LaunchAtLogin {
-    private static let label = "local.simaqingfeng.vRemote.login"
+    private static let label = "com.theshadow178.RemoteMic.login"
 
     private static var agentURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
@@ -22,7 +22,7 @@ enum LaunchAtLogin {
     }
 
     /// Keeps the launch agent pointing at the current bundle after the app
-    /// moves or is renamed (for example vRemote.app → RemoteMic.app).
+    /// moves or is renamed.
     static func refreshPathIfNeeded() {
         guard isEnabled else { return }
         let storedPath = (NSDictionary(contentsOf: agentURL)?["ProgramArguments"] as? [String])?.last
@@ -34,7 +34,7 @@ enum LaunchAtLogin {
         let bundlePath = Bundle.main.bundlePath
         guard bundlePath.hasSuffix(".app") else {
             throw NSError(
-                domain: "vRemote.LaunchAtLogin",
+                domain: "RemoteMic.LaunchAtLogin",
                 code: 1,
                 userInfo: [NSLocalizedDescriptionKey: "无法取得应用路径"]
             )
@@ -64,7 +64,7 @@ enum LaunchAtLogin {
         if result != 0 {
             try? FileManager.default.removeItem(at: agentURL)
             throw NSError(
-                domain: "vRemote.LaunchAtLogin",
+                domain: "RemoteMic.LaunchAtLogin",
                 code: Int(result),
                 userInfo: [NSLocalizedDescriptionKey: "无法注册登录启动项"]
             )

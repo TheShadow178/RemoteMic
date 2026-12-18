@@ -88,7 +88,7 @@ private func testActionStepFormatting() {
 }
 
 private func testMappingMigration() {
-    let suiteName = "vremote.selftest.\(UUID().uuidString)"
+    let suiteName = "remotemic.selftest.\(UUID().uuidString)"
     guard let defaults = UserDefaults(suiteName: suiteName) else {
         fail("无法创建测试用 UserDefaults")
     }
@@ -257,7 +257,7 @@ private func testVoiceStepWatcher() {
 
 private func testLogRotation() {
     let directory = FileManager.default.temporaryDirectory
-        .appendingPathComponent("vremote-logtest-\(UUID().uuidString)")
+        .appendingPathComponent("remotemic-logtest-\(UUID().uuidString)")
     defer { try? FileManager.default.removeItem(at: directory) }
     do {
         try FileManager.default.createDirectory(

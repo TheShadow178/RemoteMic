@@ -44,7 +44,7 @@ enum AppStorage {
         ensureDirectory(applicationSupportDirectory)
         ensureDirectory(recordingsDirectory)
 
-        // vRemote has its own storage namespace and never touches V1 data.
+        // RemoteMic has its own storage namespace and never touches V1 data.
     }
 
     static var loggingEnabled: Bool {

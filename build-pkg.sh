@@ -29,7 +29,7 @@ ditto "$SCRIPT_DIR/Driver/build/RemoteMicDriver.driver" \
 pkgbuild \
   --root "$PAYLOAD_ROOT" \
   --scripts "$SCRIPT_DIR/Packaging/pkg-scripts" \
-  --identifier "local.simaqingfeng.vRemoter.pkg" \
+  --identifier "com.theshadow178.RemoteMic.pkg" \
   --version "$PACKAGE_VERSION" \
   "$UNSIGNED_PKG"
 

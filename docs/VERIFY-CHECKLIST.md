@@ -1,4 +1,4 @@
-# 真机验证清单（v1.3.0）
+# 真机验证清单（v1.5.1）
 
 明天接上谷歌遥控器后，按这个顺序走一遍即可。所有命令都在仓库根目录执行。
 
@@ -30,10 +30,10 @@ App 是 `LSUIElement`（无 Dock 图标），日志走 stdout，所以从终端�
 helper 是 launchd 常驻，`print` 不会进日志文件。要单独看 helper 输出就先停掉它再前台跑：
 
 ```sh
-sudo launchctl bootout system/local.simaqingfeng.vRemote.hidhelper
-sudo /Library/PrivilegedHelperTools/local.simaqingfeng.vRemote.hidhelper
+sudo launchctl bootout system/com.theshadow178.RemoteMic.hidhelper
+sudo /Library/PrivilegedHelperTools/com.theshadow178.RemoteMic.hidhelper
 # Ctrl-C 之后恢复常驻：
-sudo launchctl bootstrap system /Library/LaunchDaemons/local.simaqingfeng.vRemote.hidhelper.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/com.theshadow178.RemoteMic.hidhelper.plist
 ```
 
 ## 3. 语音链路
@@ -98,14 +98,14 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/local.simaqingfeng.vRemot
 ## 6. 如果按键 usage 对不上
 
 1. 先看 `[CAST-MAP] 未知按键 usage=XX`，记下 XX
-2. 在 `Sources/vRemote/RemoteMappingSupport.swift` 的 `chromecastButtons`（约第 52 行）加一条：
+2. 在 `Sources/RemoteMic/RemoteMappingSupport.swift` 的 `chromecastButtons`（约第 52 行）加一条：
 
 ```swift
 .init(id: "XX", title: L10n.text("新按键", "New Key"), symbol: "star", defaultTarget: .disabled),
 ```
 
 3. `./package-app.sh` 重新打包，替换 `~/Applications/RemoteMic.app`
-4. 如果**什么日志都没有**：说明 helper 解析的 reportID/首字节与真机不符。这时前台跑 helper（第 2 节），在 `Sources/vRemoteHIDHelper/main.swift` 的 `handleReport` 里临时打印 `reportID` 和整包字节，再按实际格式修解析。
+4. 如果**什么日志都没有**：说明 helper 解析的 reportID/首字节与真机不符。这时前台跑 helper（第 2 节），在 `Sources/RemoteMicHIDHelper/main.swift` 的 `handleReport` 里临时打印 `reportID` 和整包字节，再按实际格式修解析。
 
 ## 7. 音频回退验证
 
@@ -122,7 +122,7 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/local.simaqingfeng.vRemot
 - 按键映射依赖 root helper；不装只有语音可用
 - 没有 AEC/降噪：扬声器外放时，本地麦可能收到回授（遥控器麦离得远，影响小）
 - 只有一个虚拟设备 `RemoteMic 2ch`；豆包和会议软件不能各选各的
-- 不要把 `RemoteMic 2ch` 设为系统默认输入（本机当前默认输入挂在 SayAll 的 `MiRemoteV 2ch`，先不动）
+- 不要把 `RemoteMic 2ch` 设为系统默认输入
 
 ## 9. 下次候选改动（按优先级）
 
@@ -132,7 +132,7 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/local.simaqingfeng.vRemot
 
 ## 10. 关键文件
 
-- 按键解析：`Sources/vRemoteHIDHelper/main.swift`
-- 按键映射：`Sources/vRemote/ChromecastRemoteHIDBridge.swift`、`Sources/vRemote/RemoteMappingSupport.swift`
-- 音频优先级与回退：`Sources/vRemote/AudioPipe.swift`
+- 按键解析：`Sources/RemoteMicHIDHelper/main.swift`
+- 按键映射：`Sources/RemoteMic/ChromecastRemoteHIDBridge.swift`、`Sources/RemoteMic/RemoteMappingSupport.swift`
+- 音频优先级与回退：`Sources/RemoteMic/AudioPipe.swift`
 - 打包：`package-app.sh`；helper 安装：`install-helper.sh`

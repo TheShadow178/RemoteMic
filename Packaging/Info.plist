@@ -11,7 +11,7 @@
 	<key>CFBundleIconFile</key>
 	<string>RemoteMic.icns</string>
 	<key>CFBundleIdentifier</key>
-	<string>local.simaqingfeng.vRemote</string>
+	<string>com.theshadow178.RemoteMic</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -19,9 +19,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.5.0</string>
+	<string>1.5.1</string>
 	<key>CFBundleVersion</key>
-	<string>150</string>
+	<string>151</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>12.0</string>
 	<key>LSUIElement</key>

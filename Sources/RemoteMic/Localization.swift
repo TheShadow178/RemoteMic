@@ -5,7 +5,7 @@ enum AppLanguage: String, CaseIterable {
     case simplifiedChinese = "zh-Hans"
     case english = "en"
 
-    private static let defaultsKey = "vRemoter.appLanguage"
+    private static let defaultsKey = "remotemic.appLanguage"
 
     static var selected: AppLanguage {
         get {

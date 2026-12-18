@@ -2,8 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="${0:A:h}"
-LABEL="local.simaqingfeng.RemoteMic.hidhelper"
-LEGACY_LABEL="local.simaqingfeng.vRemote.hidhelper"
+LABEL="com.theshadow178.RemoteMic.hidhelper"
 HELPER_SOURCE="$SCRIPT_DIR/dist/build/RemoteMic.app/Contents/Helpers/RemoteMicHIDHelper"
 HELPER_DEST="/Library/PrivilegedHelperTools/$LABEL"
 PLIST_DEST="/Library/LaunchDaemons/$LABEL.plist"
@@ -24,9 +23,14 @@ fi
 install -o root -g wheel -m 755 "$HELPER_SOURCE" "$HELPER_DEST"
 codesign --force --sign - --timestamp=none "$HELPER_DEST"
 
-launchctl bootout system "/Library/LaunchDaemons/$LEGACY_LABEL.plist" 2>/dev/null || true
-rm -f "/Library/LaunchDaemons/$LEGACY_LABEL.plist" \
-  "/Library/PrivilegedHelperTools/$LEGACY_LABEL"
+# Earlier installs used other launchd labels. Stop and remove them so only one
+# helper ever tries to seize the remote.
+for stale_plist in /Library/LaunchDaemons/*.hidhelper.plist(N); do
+  stale_label=$(/usr/libexec/PlistBuddy -c "Print :Label" "$stale_plist" 2>/dev/null) || continue
+  [[ "$stale_label" == "$LABEL" ]] && continue
+  launchctl bootout system "$stale_plist" 2>/dev/null || true
+  rm -f "$stale_plist" "/Library/PrivilegedHelperTools/$stale_label"
+done
 
 cat > "$PLIST_DEST" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
